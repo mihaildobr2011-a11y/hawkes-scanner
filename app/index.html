@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Hawkes Scanner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c2.5 0 3-9 5.5-9S11 19 13.5 19 16 5 18.5 5 20 12 21 12"/></svg>
+    <span>Hawkes Scanner</span>
+  </div>
+  <div class="seg" id="view"><button data-id="scan">Сканер</button><button data-id="chart">График</button></div>
+  <div class="chart-only picker">
+    <button class="btn pick" id="pickBtn"><b id="pickLabel">BTC</b><span id="pickName"></span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="menu" id="pickMenu" hidden>
+      <input type="search" id="pickSearch" placeholder="Поиск: BTC, Сбер…" autocomplete="off">
+      <div class="menu-list" id="pickList"></div>
+    </div>
+  </div>
+  <div class="seg chart-only" id="tf"></div>
+  <div class="grow"></div>
+  <div class="status" id="status"></div>
+  <label class="switch" title="Пересканировать 4ч и 1д каждые 5 минут и обновлять график каждую минуту"><input type="checkbox" id="auto"><span></span>Авто</label>
+  <button class="btn icon" id="reload" title="Обновить данные">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+  </button>
+</header>
+
+<!-- Сканер -->
+<main class="scan" id="viewScan">
+  <div class="scan-bar">
+    <div class="seg small" id="fGroup"></div>
+    <div class="seg small" id="fShow"></div>
+    <input type="search" class="search" id="fSearch" placeholder="Найти инструмент">
+    <div class="grow"></div>
+    <div class="scan-prog" id="scanProg"><div class="bar"><i id="scanBar"></i></div><span id="scanText"></span></div>
+    <button class="btn" id="listBtn">Список инструментов</button>
+    <button class="btn primary" id="scanBtn">Сканировать</button>
+  </div>
+
+  <div class="fresh" id="fresh"></div>
+
+  <div class="scan-table" id="scanTable"></div>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="card-h"><h3>Список инструментов</h3><button class="btn ghost small" id="drawerClose">Готово</button></div>
+    <div class="add">
+      <div class="seg small" id="addSrc"><button data-id="bybit" class="on">Bybit</button><button data-id="moex">Мосбиржа</button></div>
+      <input id="addSym" placeholder="Тикер, например PENDLE">
+      <button class="btn primary" id="addBtn">Добавить</button>
+    </div>
+    <div class="note" id="addHint">Фьючерсы Bybit к USDT. Можно писать без «USDT».</div>
+    <div class="inst-list" id="instList"></div>
+    <button class="btn ghost small" id="instReset">Вернуть стандартный список</button>
+  </div>
+</main>
+
+<!-- График -->
+<main class="layout" id="viewChart" hidden>
+  <section class="chartbox">
+    <div class="panes" id="paneToggles"></div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+    <div class="loader" id="loader"><div class="bar"><i></i></div><span id="loaderText">Загрузка…</span></div>
+  </section>
+
+  <aside class="side">
+    <div class="card now" id="now"></div>
+
+    <div class="card">
+      <div class="card-h"><h3>Z-score по таймфреймам</h3><span class="hint" title="На сколько стандартных отклонений текущее значение отличается от среднего за окно. Выше +2 — необычно высоко, ниже −2 — необычно низко.">?</span></div>
+      <div class="heat" id="heat"></div>
+      <div class="scale"><span>−3</span><i></i><span>+3</span></div>
+    </div>
+
+    <div class="tabs" id="sideTabs">
+      <button data-t="stats" class="on">Результаты</button>
+      <button data-t="params">Параметры</button>
+      <button data-t="trades">Сделки</button>
+    </div>
+    <div class="card tabbody" id="tab-stats"></div>
+    <div class="card tabbody" id="tab-params" hidden></div>
+    <div class="card tabbody" id="tab-trades" hidden></div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="strategy.js"></script>
+<script src="instruments.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
